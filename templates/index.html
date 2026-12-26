@@ -1,0 +1,1436 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FitSense AI - AI-Powered Fitness & Nutrition Intelligence Platform</title>
+  <!-- Google Fonts: Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <!-- Font Awesome 6 Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <!-- Chart.js 4 -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <!-- Main Stylesheet -->
+  <link rel="stylesheet" href="/static/css/style.css?v=6">
+</head>
+<body>
+
+  <!-- =========================================================================
+       SECTION A: WELCOME / AUTH VIEW (Landing & Sign In)
+       ========================================================================= -->
+  <section id="view-welcome" class="welcome-view">
+    <!-- Navbar -->
+    <header class="welcome-navbar">
+      <div class="welcome-brand">
+        <div class="brand-icon">
+          <i class="fa-solid fa-dumbbell"></i>
+        </div>
+        <div class="brand-title">FitSense <span>AI</span></div>
+      </div>
+      <nav class="welcome-nav-links">
+        <a href="#home" class="active-link">Home</a>
+        <a href="#about" onclick="openAcademicModal()">About Project</a>
+        <button class="btn btn-outline btn-pill btn-sm" onclick="showAuthMode('login')">Login</button>
+        <button class="btn btn-primary btn-pill btn-sm" onclick="showAuthMode('register')">Register New Account</button>
+      </nav>
+    </header>
+
+    <!-- Hero Container -->
+    <main class="welcome-hero-container">
+      <!-- Left Column -->
+      <div class="hero-left">
+        <div class="hero-badge">
+          <i class="fa-solid fa-wand-magic-sparkles"></i> AI-Powered • Fitness • Nutrition • Progress
+        </div>
+        <h1 class="hero-title">FitSense <span>AI</span></h1>
+        <h2 class="hero-subtitle">AI-Powered Fitness & Nutrition Intelligence Platform</h2>
+        <h3 style="font-size: 1.5rem; font-weight: 800; color: #1E1B4B; margin-bottom: 12px;">
+          Understand your fitness. Improve with data.
+        </h3>
+        <p class="hero-desc">
+          Track your nutrition, workouts, and activity, understand your progress, and make better decisions toward your fitness goals.
+        </p>
+        <div class="hero-actions">
+          <button class="btn btn-primary btn-pill" onclick="showAuthMode('register')">
+            Get Started <i class="fa-solid fa-arrow-right"></i>
+          </button>
+          <button class="btn btn-outline btn-pill" onclick="showAuthMode('login')">
+            Login
+          </button>
+          <button class="btn btn-outline btn-pill" style="border-color: #6C5CE7; color: #6C5CE7;" onclick="handleDemoLogin()">
+            <i class="fa-solid fa-bolt"></i> Demo Account (Kaya)
+          </button>
+        </div>
+        <div class="hero-illu-icons">
+          <div class="illu-badge" title="Smart Workout Analytics"><i class="fa-solid fa-dumbbell"></i></div>
+          <div class="illu-badge" title="Intelligent Nutrition"><i class="fa-solid fa-bottle-water"></i></div>
+          <div class="illu-badge" title="OpenCV Food Recognition"><i class="fa-solid fa-apple-whole"></i></div>
+          <div class="illu-badge" title="Predictive AI Insights"><i class="fa-solid fa-chart-line"></i></div>
+        </div>
+      </div>
+
+      <!-- Right Column: Auth Card -->
+      <div class="hero-right">
+        <div class="auth-card">
+          <div class="auth-icon-badge">
+            <i class="fa-solid fa-dumbbell"></i>
+          </div>
+
+          <!-- Sign In Form -->
+          <div id="auth-login-box">
+            <h3 class="auth-title">Sign In</h3>
+            <p class="auth-subtitle">Access your FitSense AI account</p>
+            <form id="login-form" onsubmit="handleLoginSubmit(event)">
+              <div class="form-group">
+                <div class="input-with-icon">
+                  <i class="fa-regular fa-user icon-prefix"></i>
+                  <input type="text" id="login-username" class="form-input" placeholder="Email / Username" value="kaya" required>
+                </div>
+              </div>
+              <div class="form-group">
+                <div class="input-with-icon">
+                  <i class="fa-solid fa-lock icon-prefix"></i>
+                  <input type="password" id="login-password" class="form-input" placeholder="Password" value="kaya123" required>
+                  <i class="fa-regular fa-eye toggle-password" onclick="togglePasswordVisibility('login-password')"></i>
+                </div>
+              </div>
+              <div class="auth-options">
+                <label>
+                  <input type="checkbox" id="login-remember" checked> Remember me
+                </label>
+                <a href="javascript:void(0)" onclick="notifyInfo('Use demo account (kaya / kaya123) or create a fresh account.')">Forgot Password?</a>
+              </div>
+              <button type="submit" class="btn btn-primary btn-block">Login</button>
+            </form>
+            <div class="auth-divider">or</div>
+            <button type="button" class="btn-google" onclick="handleDemoLogin()">
+              <svg width="18" height="18" viewBox="0 0 24 24"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z"/></svg>
+              Quick Sign In as Kaya (Demo)
+            </button>
+            <div class="auth-switch">
+              New user? <a href="javascript:void(0)" onclick="showAuthMode('register')">Register</a>
+            </div>
+          </div>
+
+          <!-- Register Form -->
+          <div id="auth-register-box" style="display: none;">
+            <h3 class="auth-title">Create Account</h3>
+            <p class="auth-subtitle">Join FitSense AI with your own clean profile</p>
+            <form id="register-form" onsubmit="handleRegisterSubmit(event)">
+              <div class="form-group">
+                <input type="text" id="reg-name" class="form-input" placeholder="Full Name (e.g. Alex Sharma)" required>
+              </div>
+              <div class="form-group">
+                <input type="text" id="reg-username" class="form-input" placeholder="Choose a Username" required>
+              </div>
+              <div class="form-group">
+                <input type="email" id="reg-email" class="form-input" placeholder="Email Address" required>
+              </div>
+              <div class="form-group">
+                <input type="password" id="reg-password" class="form-input" placeholder="Create Password" required>
+              </div>
+              <button type="submit" class="btn btn-primary btn-block">Continue to Profile Setup</button>
+            </form>
+            <div class="auth-switch">
+              Already have an account? <a href="javascript:void(0)" onclick="showAuthMode('login')">Sign In</a>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </main>
+  </section>
+
+  <!-- =========================================================================
+       SECTION B: APPLICATION SHELL (When Logged In)
+       ========================================================================= -->
+  <div id="app-shell" class="app-wrapper" style="display: none;">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="brand-section">
+        <div class="brand-icon">
+          <i class="fa-solid fa-dumbbell"></i>
+        </div>
+        <div class="brand-title">FitSense <span>AI</span></div>
+      </div>
+
+      <nav class="nav-menu">
+        <div class="nav-item" data-view="dashboard" onclick="navigateTo('dashboard')">
+          <i class="fa-solid fa-house"></i> Dashboard
+        </div>
+        <div class="nav-item active" data-view="nutrition" onclick="navigateTo('nutrition')">
+          <i class="fa-solid fa-utensils"></i> Nutrition
+        </div>
+        <div class="nav-item" data-view="fitness" onclick="navigateTo('fitness')">
+          <i class="fa-solid fa-dumbbell"></i> Fitness
+        </div>
+        <div class="nav-item" data-view="progress" onclick="navigateTo('progress')">
+          <i class="fa-solid fa-chart-simple"></i> Progress
+        </div>
+        <div class="nav-item" data-view="insights" onclick="navigateTo('insights')">
+          <i class="fa-regular fa-lightbulb"></i> Insights
+        </div>
+        <div class="nav-item" data-view="profile" onclick="navigateTo('profile')">
+          <i class="fa-regular fa-user"></i> Profile
+        </div>
+        <div class="nav-item" data-view="settings" onclick="navigateTo('settings')">
+          <i class="fa-solid fa-gear"></i> Settings
+        </div>
+      </nav>
+
+      <div class="sidebar-footer">
+        <button class="logout-btn" onclick="handleLogout()">
+          <i class="fa-solid fa-arrow-right-from-bracket"></i> Logout
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Workspace Area -->
+    <div class="main-content">
+      <!-- Topbar -->
+      <header class="topbar">
+        <div class="search-box">
+          <i class="fa-solid fa-magnifying-glass"></i>
+          <input type="text" id="global-search" placeholder="Search food, workouts, insights..." onkeyup="handleGlobalSearch(event)">
+        </div>
+
+        <div class="topbar-actions">
+          <div class="project-badge-pill" onclick="openAcademicModal()" title="View Academic Project Details">
+            <i class="fa-solid fa-graduation-cap"></i> CSM 216 • LPU
+          </div>
+          <button class="icon-button" onclick="notifyInfo('OpenCV Computer Vision and Pandas analytics engine synchronized.')" title="System Status">
+            <i class="fa-regular fa-bell"></i>
+            <span class="notification-badge"></span>
+          </button>
+          <div class="user-profile-pill" onclick="navigateTo('profile')">
+            <div class="user-avatar-circle" id="top-avatar-initial">U</div>
+            <span class="user-name-text" id="top-user-name">User</span>
+            <i class="fa-solid fa-chevron-down"></i>
+          </div>
+        </div>
+      </header>
+
+      <!-- =====================================================================
+           VIEW 2: PROFILE & GOALS SETUP PAGE
+           ===================================================================== -->
+      <section id="view-profile-setup" class="page-container" style="display: none;">
+        <div class="page-header">
+          <div>
+            <h1 class="page-title">Profile & Goal Setup</h1>
+            <p class="page-subtitle">Configure your personal fitness baseline and nutrition targets.</p>
+          </div>
+        </div>
+
+        <div class="setup-wizard-container">
+          <div class="wizard-steps-header">
+            <div class="wizard-step-indicator active" id="wiz-step-1-ind">
+              <span class="step-num">1</span> Profile Details
+            </div>
+            <div class="wizard-step-indicator" id="wiz-step-2-ind">
+              <span class="step-num">2</span> Fitness Goals
+            </div>
+            <div class="wizard-step-indicator" id="wiz-step-3-ind">
+              <span class="step-num">3</span> AI Calculation
+            </div>
+          </div>
+
+          <div class="card">
+            <!-- Step 1: Personal Details -->
+            <div id="wiz-step-1">
+              <h3 class="card-title">Personal Details</h3>
+              <div class="setup-grid">
+                <div class="form-group">
+                  <label class="form-label">Full Name</label>
+                  <input type="text" id="setup-name" class="form-input" placeholder="e.g. Kaya Hamir Reddy">
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Age</label>
+                  <input type="number" id="setup-age" class="form-input" placeholder="Years" value="20">
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Gender</label>
+                  <select id="setup-gender" class="form-select">
+                    <option value="Male" selected>Male</option>
+                    <option value="Female">Female</option>
+                    <option value="Other">Other</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Height (cm)</label>
+                  <input type="number" id="setup-height" class="form-input" placeholder="cm" value="175">
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Current Weight (kg)</label>
+                  <input type="number" step="0.1" id="setup-weight" class="form-input" placeholder="kg" value="70.0">
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Activity Level</label>
+                  <select id="setup-activity" class="form-select">
+                    <option value="Sedentary">Sedentary (Little/no exercise)</option>
+                    <option value="Lightly Active">Lightly Active (1-3 days/wk)</option>
+                    <option value="Moderately Active" selected>Moderately Active (3-5 days/wk)</option>
+                    <option value="Very Active">Very Active (6-7 days/wk)</option>
+                    <option value="Extra Active">Extra Active (Intense training)</option>
+                  </select>
+                </div>
+              </div>
+              <div style="text-align: right; margin-top: 24px;">
+                <button class="btn btn-primary" onclick="goToWizardStep(2)">
+                  Continue to Goals <i class="fa-solid fa-arrow-right"></i>
+                </button>
+              </div>
+            </div>
+
+            <!-- Step 2: Fitness Goals -->
+            <div id="wiz-step-2" style="display: none;">
+              <h3 class="card-title">Fitness Goals & Activity Preferences</h3>
+              <div class="setup-grid">
+                <div class="form-group">
+                  <label class="form-label">Primary Goal</label>
+                  <select id="setup-goal" class="form-select">
+                    <option value="Lose Weight" selected>Lose Weight (Fat Loss)</option>
+                    <option value="Maintain Weight">Maintain Weight</option>
+                    <option value="Build Muscle">Build Muscle (Hypertrophy)</option>
+                    <option value="Endurance">Athletic Endurance</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Target Weight (kg)</label>
+                  <input type="number" step="0.1" id="setup-target-weight" class="form-input" placeholder="kg" value="65.0">
+                </div>
+                <div class="form-group" style="grid-column: span 2;">
+                  <label class="form-label">Workout Frequency</label>
+                  <select id="setup-freq" class="form-select">
+                    <option value="3 days / week">3 days / week</option>
+                    <option value="4 days / week">4 days / week</option>
+                    <option value="5 days / week" selected>5 days / week</option>
+                    <option value="6 days / week">6 days / week</option>
+                  </select>
+                </div>
+                <div class="form-group" style="grid-column: span 2;">
+                  <label class="form-label">Preferred Activities</label>
+                  <div class="checkbox-group-grid">
+                    <label class="checkbox-card"><input type="checkbox" id="pref-gym" checked> <i class="fa-solid fa-dumbbell"></i> Gym / Weights</label>
+                    <label class="checkbox-card"><input type="checkbox" id="pref-running" checked> <i class="fa-solid fa-person-running"></i> Running</label>
+                    <label class="checkbox-card"><input type="checkbox" id="pref-swimming"> <i class="fa-solid fa-person-swimming"></i> Swimming</label>
+                    <label class="checkbox-card"><input type="checkbox" id="pref-walking" checked> <i class="fa-solid fa-person-walking"></i> Walking</label>
+                  </div>
+                </div>
+              </div>
+              <div style="display: flex; justify-content: space-between; margin-top: 24px;">
+                <button class="btn btn-outline" onclick="goToWizardStep(1)">
+                  <i class="fa-solid fa-arrow-left"></i> Back
+                </button>
+                <button class="btn btn-primary" onclick="calculateAndReviewTargets()">
+                  Calculate Targets <i class="fa-solid fa-wand-magic-sparkles"></i>
+                </button>
+              </div>
+            </div>
+
+            <!-- Step 3: Confirmation & AI Calculation -->
+            <div id="wiz-step-3" style="display: none;">
+              <h3 class="card-title">AI-Generated Targets</h3>
+              <p style="color: var(--text-body); margin-bottom: 20px;">
+                Based on your BMR, TDEE, and selected fitness goal:
+              </p>
+              <div class="daily-summary-grid" style="margin-bottom: 24px;">
+                <div class="stat-metric-card">
+                  <div class="stat-label">Daily Calories</div>
+                  <div class="stat-value" id="calc-calories">2,200 kcal</div>
+                  <div class="stat-target">Calorie Target</div>
+                </div>
+                <div class="stat-metric-card">
+                  <div class="stat-label">Daily Protein</div>
+                  <div class="stat-value" id="calc-protein">130 g</div>
+                  <div class="stat-target">Muscle Recovery</div>
+                </div>
+                <div class="stat-metric-card">
+                  <div class="stat-label">Carbohydrates</div>
+                  <div class="stat-value" id="calc-carbs">260 g</div>
+                  <div class="stat-target">Daily Energy</div>
+                </div>
+                <div class="stat-metric-card">
+                  <div class="stat-label">Healthy Fats</div>
+                  <div class="stat-value" id="calc-fat">70 g</div>
+                  <div class="stat-target">Hormonal Balance</div>
+                </div>
+              </div>
+              <div style="display: flex; justify-content: space-between;">
+                <button class="btn btn-outline" onclick="goToWizardStep(2)">
+                  <i class="fa-solid fa-arrow-left"></i> Adjust Settings
+                </button>
+                <button class="btn btn-primary" onclick="saveProfileAndLaunchDashboard()">
+                  Save & Go to Dashboard <i class="fa-solid fa-check"></i>
+                </button>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- =====================================================================
+           VIEW 3: DASHBOARD PAGE
+           ===================================================================== -->
+      <section id="view-dashboard" class="page-container" style="display: none;">
+        <div class="page-header">
+          <div class="greeting-banner">
+            <h1 class="greeting-text" id="dash-greeting">Welcome to FitSense AI!</h1>
+            <p class="greeting-sub">Here is your daily activity and nutrition status.</p>
+          </div>
+          <div class="date-select-pill" title="Click date to change or use arrows">
+            <button type="button" class="date-nav-btn" onclick="stepDate(-1, event)" title="Previous Day"><i class="fa-solid fa-chevron-left"></i></button>
+            <div class="date-picker-trigger" onclick="document.getElementById('dash-date-input').showPicker ? document.getElementById('dash-date-input').showPicker() : document.getElementById('dash-date-input').focus()">
+              <i class="fa-regular fa-calendar" style="color: var(--primary);"></i>
+              <span id="dash-current-date">Today</span>
+              <i class="fa-solid fa-chevron-down" style="font-size: 0.72rem; color: var(--text-muted); margin-left: 2px;"></i>
+            </div>
+            <button type="button" class="date-nav-btn" onclick="stepDate(1, event)" title="Next Day"><i class="fa-solid fa-chevron-right"></i></button>
+            <input type="date" class="date-picker-input-hidden" id="dash-date-input" onchange="onGlobalDateSelected(this.value)">
+          </div>
+        </div>
+
+        <!-- 4 Top Metric Cards -->
+        <div class="stats-grid-4">
+          <div class="stat-metric-card">
+            <div class="stat-card-top">
+              <div class="stat-icon-wrapper stat-icon-calories"><i class="fa-solid fa-fire"></i></div>
+              <div class="stat-info">
+                <div class="stat-label">Calories</div>
+                <div class="stat-value" id="dash-stat-calories">0 <span class="stat-target" id="dash-stat-cals-target">/ 2,200 kcal</span></div>
+              </div>
+            </div>
+            <div class="progress-bar-bg">
+              <div class="progress-bar-fill purple" id="dash-prog-calories" style="width: 0%;"></div>
+            </div>
+          </div>
+
+          <div class="stat-metric-card">
+            <div class="stat-card-top">
+              <div class="stat-icon-wrapper stat-icon-protein"><i class="fa-solid fa-dumbbell"></i></div>
+              <div class="stat-info">
+                <div class="stat-label">Protein</div>
+                <div class="stat-value" id="dash-stat-protein">0 <span class="stat-target" id="dash-stat-prot-target">/ 130 g</span></div>
+              </div>
+            </div>
+            <div class="progress-bar-bg">
+              <div class="progress-bar-fill indigo" id="dash-prog-protein" style="width: 0%;"></div>
+            </div>
+          </div>
+
+          <div class="stat-metric-card">
+            <div class="stat-card-top" style="justify-content: space-between;">
+              <div style="display: flex; align-items: center; gap: 12px;">
+                <div class="stat-icon-wrapper stat-icon-activity"><i class="fa-solid fa-shoe-prints"></i></div>
+                <div class="stat-info">
+                  <div class="stat-label">Activity</div>
+                  <div class="stat-value" id="dash-stat-steps">0 <span class="stat-target">steps</span></div>
+                </div>
+              </div>
+              <button type="button" class="btn-add-steps" onclick="openLogStepsModal()" title="Add steps record">
+                <i class="fa-solid fa-plus"></i> Add Steps
+              </button>
+            </div>
+            <div class="progress-bar-bg">
+              <div class="progress-bar-fill" id="dash-prog-steps" style="width: 0%; background: #10B981;"></div>
+            </div>
+          </div>
+
+          <div class="stat-metric-card">
+            <div class="stat-card-top">
+              <div class="stat-icon-wrapper stat-icon-workout"><i class="fa-solid fa-heart-pulse"></i></div>
+              <div class="stat-info">
+                <div class="stat-label">Workout</div>
+                <div class="stat-value" id="dash-stat-workout-badge" style="font-size: 1.25rem; color: #6C5CE7;">
+                  Pending
+                </div>
+              </div>
+            </div>
+            <div class="progress-bar-bg">
+              <div class="progress-bar-fill" id="dash-prog-workout" style="width: 0%; background: #10B981;"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Middle Row: Nutrition Bars & Weight Trend -->
+        <div class="dashboard-split-grid">
+          <!-- Today's Nutrition Progress -->
+          <div class="card">
+            <h3 class="card-title">
+              <span class="card-title-icon"><i class="fa-solid fa-chart-pie"></i> Today's Nutrition</span>
+              <button class="btn btn-outline btn-sm" onclick="navigateTo('nutrition')">Log Food</button>
+            </h3>
+            <div class="progress-container">
+              <div class="progress-header">
+                <span>Calories</span><strong id="dash-bar-cal-val">0 / 2,200 kcal (0%)</strong>
+              </div>
+              <div class="progress-bar-bg"><div class="progress-bar-fill purple" id="dash-nutr-bar-cal" style="width: 0%;"></div></div>
+            </div>
+            <div class="progress-container" style="margin-top: 16px;">
+              <div class="progress-header">
+                <span>Protein</span><strong id="dash-bar-prot-val">0 / 130 g (0%)</strong>
+              </div>
+              <div class="progress-bar-bg"><div class="progress-bar-fill indigo" id="dash-nutr-bar-prot" style="width: 0%;"></div></div>
+            </div>
+            <div class="progress-container" style="margin-top: 16px;">
+              <div class="progress-header">
+                <span>Carbs</span><strong id="dash-bar-carb-val">0 / 260 g (0%)</strong>
+              </div>
+              <div class="progress-bar-bg"><div class="progress-bar-fill violet" id="dash-nutr-bar-carb" style="width: 0%;"></div></div>
+            </div>
+            <div class="progress-container" style="margin-top: 16px;">
+              <div class="progress-header">
+                <span>Fat</span><strong id="dash-bar-fat-val">0 / 70 g (0%)</strong>
+              </div>
+              <div class="progress-bar-bg"><div class="progress-bar-fill light-purple" id="dash-nutr-bar-fat" style="width: 0%;"></div></div>
+            </div>
+          </div>
+
+          <!-- Weight Trend 7 Days -->
+          <div class="card">
+            <h3 class="card-title">
+              <span class="card-title-icon"><i class="fa-solid fa-weight-scale"></i> Weight Trend</span>
+              <button class="btn btn-outline btn-sm" onclick="openLogWeightModal()">Log Weight</button>
+            </h3>
+            <div class="chart-wrapper" style="height: 200px;">
+              <canvas id="chart-dash-weight"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bottom Row: Today's Insight & Recent Activity -->
+        <div class="dashboard-split-grid">
+          <!-- AI Insight Callout -->
+          <div class="card">
+            <h3 class="card-title">
+              <span class="card-title-icon"><i class="fa-regular fa-lightbulb"></i> Today's Insight</span>
+              <button class="btn btn-outline btn-sm" onclick="navigateTo('insights')">View Full Analysis</button>
+            </h3>
+            <div class="insight-callout-card">
+              <div class="insight-icon-box"><i class="fa-solid fa-brain"></i></div>
+              <div class="insight-callout-content">
+                <h4 id="dash-insight-title">AI Nutrition & Activity Analysis</h4>
+                <p id="dash-insight-text">
+                  Log your daily food intake and workout sessions to generate personalized statistical insights.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Recent Activity -->
+          <div class="card">
+            <h3 class="card-title">
+              <span class="card-title-icon"><i class="fa-solid fa-clock-rotate-left"></i> Today's Workouts</span>
+              <button class="btn btn-outline btn-sm" onclick="navigateTo('fitness')">Add Workout</button>
+            </h3>
+            <div id="dash-recent-activities-list">
+              <!-- Dynamically populated -->
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =====================================================================
+           VIEW 4: NUTRITION PAGE
+           ===================================================================== -->
+      <section id="view-nutrition" class="page-container">
+        <div class="page-header">
+          <div>
+            <h1 class="page-title">Nutrition</h1>
+            <p class="page-subtitle">Track what you eat and understand your daily nutrition.</p>
+          </div>
+          <div class="date-select-pill" title="Click date to change or use arrows">
+            <button type="button" class="date-nav-btn" onclick="stepDate(-1, event)" title="Previous Day"><i class="fa-solid fa-chevron-left"></i></button>
+            <div class="date-picker-trigger" onclick="document.getElementById('nutr-date-input').showPicker ? document.getElementById('nutr-date-input').showPicker() : document.getElementById('nutr-date-input').focus()">
+              <i class="fa-regular fa-calendar" style="color: var(--primary);"></i>
+              <span id="nutr-current-date">Today</span>
+              <i class="fa-solid fa-chevron-down" style="font-size: 0.72rem; color: var(--text-muted); margin-left: 2px;"></i>
+            </div>
+            <button type="button" class="date-nav-btn" onclick="stepDate(1, event)" title="Next Day"><i class="fa-solid fa-chevron-right"></i></button>
+            <input type="date" class="date-picker-input-hidden" id="nutr-date-input" onchange="onGlobalDateSelected(this.value)">
+          </div>
+        </div>
+
+        <!-- Daily Summary Top Card -->
+        <div class="daily-summary-card">
+          <h3 class="card-title" style="margin-bottom: 0;">Daily Summary</h3>
+          <div class="daily-summary-grid">
+            <!-- Calories -->
+            <div class="summary-macro-item">
+              <div class="macro-top">
+                <div class="macro-label-wrap"><i class="fa-solid fa-fire"></i> Calories</div>
+                <span class="macro-pct" id="nutr-pct-cal">0%</span>
+              </div>
+              <div class="macro-values" id="nutr-val-cal">0 <span>/ 2,200 kcal</span></div>
+              <div class="progress-bar-bg" style="margin-top: 8px;">
+                <div class="progress-bar-fill purple" id="nutr-bar-cal" style="width: 0%;"></div>
+              </div>
+            </div>
+
+            <!-- Protein -->
+            <div class="summary-macro-item">
+              <div class="macro-top">
+                <div class="macro-label-wrap"><i class="fa-solid fa-dumbbell"></i> Protein</div>
+                <span class="macro-pct" id="nutr-pct-prot">0%</span>
+              </div>
+              <div class="macro-values" id="nutr-val-prot">0 <span>/ 130 g</span></div>
+              <div class="progress-bar-bg" style="margin-top: 8px;">
+                <div class="progress-bar-fill purple" id="nutr-bar-prot" style="width: 0%;"></div>
+              </div>
+            </div>
+
+            <!-- Carbs -->
+            <div class="summary-macro-item">
+              <div class="macro-top">
+                <div class="macro-label-wrap"><i class="fa-solid fa-wheat-awn"></i> Carbs</div>
+                <span class="macro-pct" id="nutr-pct-carb">0%</span>
+              </div>
+              <div class="macro-values" id="nutr-val-carb">0 <span>/ 260 g</span></div>
+              <div class="progress-bar-bg" style="margin-top: 8px;">
+                <div class="progress-bar-fill purple" id="nutr-bar-carb" style="width: 0%;"></div>
+              </div>
+            </div>
+
+            <!-- Fat -->
+            <div class="summary-macro-item">
+              <div class="macro-top">
+                <div class="macro-label-wrap"><i class="fa-solid fa-droplet"></i> Fat</div>
+                <span class="macro-pct" id="nutr-pct-fat">0%</span>
+              </div>
+              <div class="macro-values" id="nutr-val-fat">0 <span>/ 70 g</span></div>
+              <div class="progress-bar-bg" style="margin-top: 8px;">
+                <div class="progress-bar-fill purple" id="nutr-bar-fat" style="width: 0%;"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3 Interactive Cards: Add Food, Food Photo Analysis, Today's Meals -->
+        <div class="nutrition-forms-grid">
+          <!-- Card 1: Add Food Form (Multi-Item Support) -->
+          <div class="card">
+            <h3 class="card-title">
+              <span>Add Food</span>
+              <button type="button" class="btn btn-outline btn-sm" onclick="addFoodItemRow()" title="Add another item to this meal">
+                <i class="fa-solid fa-plus"></i> Add Item
+              </button>
+            </h3>
+            <form id="add-food-form" onsubmit="handleAddFoodSubmit(event)">
+              <div class="form-group">
+                <label class="form-label">Meal</label>
+                <select id="food-input-meal" class="form-select" required>
+                  <option value="Breakfast">Breakfast</option>
+                  <option value="Lunch" selected>Lunch</option>
+                  <option value="Dinner">Dinner</option>
+                  <option value="Snack">Snack</option>
+                </select>
+              </div>
+
+              <!-- Multi-Item Container -->
+              <div id="food-items-container" style="display: flex; flex-direction: column; gap: 10px; margin-bottom: 12px;">
+                <div class="food-item-row" data-row-id="1" style="background: #FAF8FF; padding: 12px; border-radius: 10px; border: 1px solid #ECEEF5;">
+                  <div class="form-group" style="margin-bottom: 8px;">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px;">
+                      <label class="form-label" style="margin-bottom: 0;">Food Item #1</label>
+                      <span class="row-remove-btn" style="display: none; color: #EF4444; cursor: pointer; font-size: 0.8rem;" onclick="removeFoodItemRow(1)"><i class="fa-solid fa-trash"></i></span>
+                    </div>
+                    <input type="text" class="form-input food-row-name" placeholder="e.g. Rice (Cooked) or Chicken Breast" list="food-suggestions" required>
+                  </div>
+                  <div style="display: flex; gap: 10px;">
+                    <div style="flex: 1.2;">
+                      <label class="form-label" style="font-size: 0.78rem;">Quantity</label>
+                      <input type="number" class="form-input food-row-qty" placeholder="100" value="100" min="1" required>
+                    </div>
+                    <div style="flex: 1;">
+                      <label class="form-label" style="font-size: 0.78rem;">Unit</label>
+                      <select class="form-select food-row-unit">
+                        <option value="g">g</option>
+                        <option value="ml">ml</option>
+                        <option value="serving">serving</option>
+                        <option value="piece">piece</option>
+                      </select>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+                <button type="button" class="btn btn-outline btn-sm" onclick="addFoodItemRow()" style="font-size: 0.82rem;">
+                  <i class="fa-solid fa-plus"></i> Add Another Item
+                </button>
+                <span style="font-size: 0.78rem; color: var(--text-muted);" id="items-summary-text">1 item in meal</span>
+              </div>
+
+              <button type="submit" class="btn btn-primary btn-block" style="margin-top: 6px;">
+                <i class="fa-solid fa-plus"></i> Log Meal
+              </button>
+            </form>
+          </div>
+
+          <!-- Card 2: Food Photo Analysis (OpenCV Image Processing) -->
+          <div class="card">
+            <h3 class="card-title">Food Photo Analysis</h3>
+            <div class="photo-upload-dropzone" id="photo-dropzone">
+              <input type="file" id="food-photo-file" class="file-input-hidden" accept="image/jpeg,image/png,image/webp" onchange="handleFoodPhotoSelected(event)">
+              <div class="upload-icon-box">
+                <i class="fa-regular fa-image"></i>
+              </div>
+              <div class="dropzone-text">Upload Food Image (JPG / PNG)</div>
+              <div class="dropzone-subtext">Drag & drop or click to browse</div>
+              <div class="upload-preview-wrap" id="photo-preview-wrap">
+                <img id="photo-preview-img" src="" alt="Food Preview">
+              </div>
+            </div>
+
+            <div id="cv-analysis-status" style="margin-top: 10px; font-size: 0.85rem; color: var(--text-muted); display: none;">
+              <i class="fa-solid fa-spinner fa-spin"></i> Processing with OpenCV color histograms & contours...
+            </div>
+
+            <div id="cv-analysis-result" style="display: none; margin-top: 12px; padding: 12px; background: #FAF8FF; border-radius: 10px; border: 1px solid #DDD6FE; font-size: 0.88rem;">
+              <div style="font-weight: 700; color: #1E1B4B;" id="cv-detected-food">Detected: Dish</div>
+              <div style="color: var(--text-muted); margin-top: 2px;" id="cv-detected-macros">Est: 0 kcal</div>
+              <button class="btn btn-primary btn-sm btn-block" style="margin-top: 10px;" onclick="addDetectedFoodToLog()">
+                <i class="fa-solid fa-check"></i> Save to Today's Meals
+              </button>
+            </div>
+
+            <button type="button" class="btn btn-outline btn-block" style="margin-top: 14px;" onclick="triggerPhotoAnalysis()">
+              <i class="fa-solid fa-camera"></i> Analyze
+            </button>
+          </div>
+
+          <!-- Card 3: Today's Meals -->
+          <div class="card">
+            <h3 class="card-title">
+              <span>Today's Meals</span>
+              <span style="font-size: 0.82rem; color: var(--text-muted); font-weight: 600;" id="meals-count-badge">0 meals</span>
+            </h3>
+            <div class="meals-list" id="today-meals-container">
+              <!-- Dynamically populated from SQLite via API -->
+            </div>
+          </div>
+        </div>
+
+        <!-- Bottom Row: Nutrient Distribution Donut & Weekly Calorie Intake Bar Chart -->
+        <div class="nutrition-charts-grid">
+          <!-- Donut Chart -->
+          <div class="card">
+            <h3 class="card-title">Nutrient Distribution</h3>
+            <div class="donut-chart-container">
+              <div class="donut-canvas-wrap">
+                <canvas id="chart-nutrient-donut"></canvas>
+                <div class="donut-center-text">
+                  <div class="donut-center-val" id="donut-total-kcal">0</div>
+                  <div class="donut-center-label">kcal</div>
+                </div>
+              </div>
+              <div class="donut-legend">
+                <div class="legend-item">
+                  <div class="legend-item-left">
+                    <span class="legend-dot protein"></span> Protein
+                  </div>
+                  <span class="legend-val" id="legend-prot-val">0% (0 g)</span>
+                </div>
+                <div class="legend-item">
+                  <div class="legend-item-left">
+                    <span class="legend-dot carbs"></span> Carbs
+                  </div>
+                  <span class="legend-val" id="legend-carb-val">0% (0 g)</span>
+                </div>
+                <div class="legend-item">
+                  <div class="legend-item-left">
+                    <span class="legend-dot fat"></span> Fat
+                  </div>
+                  <span class="legend-val" id="legend-fat-val">0% (0 g)</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Weekly Calorie Intake Bar Chart -->
+          <div class="card">
+            <h3 class="card-title">
+              <span>Weekly Calorie Intake</span>
+              <div style="display: flex; align-items: center; gap: 14px; font-size: 0.8rem; font-weight: 600;">
+                <span style="display: flex; align-items: center; gap: 6px;">
+                  <span style="width: 10px; height: 10px; border-radius: 2px; background: #6C5CE7;"></span> Calories Consumed
+                </span>
+                <span style="display: flex; align-items: center; gap: 6px;">
+                  <span style="width: 16px; height: 2px; border-top: 2px dashed #6C5CE7;"></span> Target Goal
+                </span>
+              </div>
+            </h3>
+            <div class="chart-wrapper" style="height: 220px;">
+              <canvas id="chart-weekly-calories"></canvas>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =====================================================================
+           VIEW 5: FITNESS PAGE
+           ===================================================================== -->
+      <section id="view-fitness" class="page-container" style="display: none;">
+        <div class="page-header">
+          <div>
+            <h1 class="page-title">Fitness</h1>
+            <p class="page-subtitle">Log your workouts and track your physical activities.</p>
+          </div>
+          <div class="date-select-pill" title="Click date to change or use arrows">
+            <button type="button" class="date-nav-btn" onclick="stepDate(-1, event)" title="Previous Day"><i class="fa-solid fa-chevron-left"></i></button>
+            <div class="date-picker-trigger" onclick="document.getElementById('fit-date-input').showPicker ? document.getElementById('fit-date-input').showPicker() : document.getElementById('fit-date-input').focus()">
+              <i class="fa-regular fa-calendar" style="color: var(--primary);"></i>
+              <span id="fit-current-date">Today</span>
+              <i class="fa-solid fa-chevron-down" style="font-size: 0.72rem; color: var(--text-muted); margin-left: 2px;"></i>
+            </div>
+            <button type="button" class="date-nav-btn" onclick="stepDate(1, event)" title="Next Day"><i class="fa-solid fa-chevron-right"></i></button>
+            <input type="date" class="date-picker-input-hidden" id="fit-date-input" onchange="onGlobalDateSelected(this.value)">
+          </div>
+        </div>
+
+        <!-- Fitness Top Summary Cards -->
+        <div class="workout-stats-cards">
+          <div class="mini-stat-card">
+            <span class="mini-stat-title">Workouts</span>
+            <span class="mini-stat-val" id="fit-stat-workouts">0 <span style="font-size: 0.9rem; font-weight: 500; color: var(--text-muted);">this week</span></span>
+            <span class="mini-stat-sub" id="fit-stat-active-days">0 active days</span>
+          </div>
+          <div class="mini-stat-card">
+            <span class="mini-stat-title">Calories Burned</span>
+            <span class="mini-stat-val" id="fit-stat-burned">0 <span style="font-size: 0.9rem; font-weight: 500; color: var(--text-muted);">kcal</span></span>
+            <span class="mini-stat-sub"><i class="fa-solid fa-fire"></i> Active burn</span>
+          </div>
+          <div class="mini-stat-card">
+            <span class="mini-stat-title">Training Volume</span>
+            <span class="mini-stat-val" id="fit-stat-volume">0 <span style="font-size: 0.9rem; font-weight: 500; color: var(--text-muted);">kg</span></span>
+            <span class="mini-stat-sub">Volume lifted</span>
+          </div>
+          <div class="mini-stat-card">
+            <span class="mini-stat-title">Frequency Target</span>
+            <span class="mini-stat-val" id="fit-stat-freq">5 <span style="font-size: 0.9rem; font-weight: 500; color: var(--text-muted);">days/wk</span></span>
+            <span class="mini-stat-sub"><i class="fa-solid fa-bullseye"></i> Goal adherence</span>
+          </div>
+        </div>
+
+        <!-- Main Fitness Content: Log Form + Table & Chart (Clean In-Frame Layout) -->
+        <div class="fitness-grid">
+          <!-- Log Activity Form Card -->
+          <div class="card">
+            <h3 class="card-title">Log Activity</h3>
+            <form id="log-activity-form" onsubmit="handleLogActivitySubmit(event)">
+              <div class="form-group">
+                <label class="form-label">Activity Type</label>
+                <select id="fit-input-type" class="form-select" onchange="toggleWorkoutFields()">
+                  <option value="Workout" selected>Workout / Gym</option>
+                  <option value="Running">Running</option>
+                  <option value="Walking">Walking</option>
+                  <option value="Swimming">Swimming</option>
+                  <option value="Cycling">Cycling</option>
+                </select>
+              </div>
+
+              <!-- Gym Specific Input Fields with Multi-Exercise Support -->
+              <div id="gym-specific-fields">
+                <div id="fitness-exercises-container">
+                  <!-- Exercise Row 1 -->
+                  <div class="fitness-exercise-item" id="fit-row-1" data-row-id="1">
+                    <div class="fit-row-header">
+                      <span class="fit-row-label">Exercise 1</span>
+                      <button type="button" class="fit-btn-remove-row" id="fit-remove-btn-1" onclick="removeFitnessExerciseRow(1)" title="Remove Exercise" style="display: none;">
+                        <i class="fa-solid fa-trash"></i>
+                      </button>
+                    </div>
+
+                    <div class="form-group" style="position: relative; margin-bottom: 8px;">
+                      <label class="form-label" style="font-size: 0.78rem;">Exercise Name</label>
+                      <div style="position: relative;">
+                        <input type="text" class="form-input fit-ex-name" id="fit-ex-name-1" placeholder="Click to select or type exercise..." onclick="showExSuggestions(1)" onfocus="showExSuggestions(1)" oninput="filterExSuggestions(1)" autocomplete="off" required>
+                        <i class="fa-solid fa-chevron-down" style="position: absolute; right: 12px; top: 50%; transform: translateY(-50%); color: #94A3B8; pointer-events: none; font-size: 0.75rem;"></i>
+                      </div>
+
+                      <!-- Exercise Suggestions Dropdown -->
+                      <div class="fit-sugg-popover" id="fit-sugg-popover-1" style="display: none;">
+                        <div class="fit-sugg-header">
+                          <span><i class="fa-solid fa-bolt" style="color: #F59E0B;"></i> Suggested Exercises</span>
+                          <span class="fit-sugg-close" onclick="closeExSuggestions(1)">&times;</span>
+                        </div>
+                        <div class="fit-sugg-chips-grid" id="fit-sugg-grid-1">
+                          <!-- Populated dynamically via JS -->
+                        </div>
+                      </div>
+                    </div>
+
+                    <div style="display: grid; grid-template-columns: 1fr 1fr 1.2fr; gap: 8px;">
+                      <div>
+                        <label class="form-label" style="font-size: 0.74rem;">Sets</label>
+                        <input type="number" class="form-input fit-ex-sets" id="fit-ex-sets-1" placeholder="3" value="3" min="1" oninput="calculateLiveWorkoutBurn()">
+                      </div>
+                      <div>
+                        <label class="form-label" style="font-size: 0.74rem;">Reps</label>
+                        <input type="number" class="form-input fit-ex-reps" id="fit-ex-reps-1" placeholder="10" value="10" min="1" oninput="calculateLiveWorkoutBurn()">
+                      </div>
+                      <div>
+                        <label class="form-label" style="font-size: 0.74rem;">Weight (kg)</label>
+                        <input type="number" step="0.5" class="form-input fit-ex-weight" id="fit-ex-weight-1" placeholder="60" value="60" oninput="calculateLiveWorkoutBurn()">
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Add Another Exercise Button -->
+                <button type="button" class="btn-add-exercise" id="btn-add-exercise" onclick="addFitnessExerciseRow()">
+                  <i class="fa-solid fa-plus"></i> Add Another Exercise
+                </button>
+              </div>
+
+              <!-- Cardio Specific Input Fields -->
+              <div id="cardio-specific-fields" style="display: none;">
+                <div class="form-group">
+                  <label class="form-label">Exercise / Activity Name</label>
+                  <input type="text" id="fit-cardio-name" class="form-input" placeholder="e.g. Morning Run, Outdoor Cycling">
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Distance (km)</label>
+                  <input type="number" step="0.1" id="fit-input-distance" class="form-input" placeholder="5.0" value="5.0" oninput="calculateLiveWorkoutBurn()">
+                </div>
+              </div>
+
+              <div style="display: flex; gap: 12px;">
+                <div class="form-group" style="flex: 1;">
+                  <label class="form-label">Duration (min)</label>
+                  <input type="number" id="fit-input-duration" class="form-input" placeholder="30" value="30" oninput="calculateLiveWorkoutBurn()">
+                </div>
+                <div class="form-group" style="flex: 1;">
+                  <label class="form-label">Est. Calories Burned</label>
+                  <input type="number" id="fit-input-cals" class="form-input" placeholder="180" value="180">
+                </div>
+              </div>
+
+              <button type="submit" class="btn btn-primary btn-block" style="margin-top: 10px;">
+                <i class="fa-solid fa-plus"></i> Add Activity
+              </button>
+            </form>
+          </div>
+
+          <!-- Right Column: Today's Workout Table & Weekly Activity Chart -->
+          <div style="display: flex; flex-direction: column; gap: 24px; min-width: 0;">
+            <div class="card">
+              <h3 class="card-title">
+                <span>Today's Workouts</span>
+                <span class="status-badge-pill" id="today-workout-count-pill">0 logged</span>
+              </h3>
+              <div class="workout-table-wrap">
+                <table class="custom-table" id="today-workout-table">
+                  <thead>
+                    <tr>
+                      <th>Exercise</th>
+                      <th>Sets</th>
+                      <th>Reps</th>
+                      <th>Weight / Dist</th>
+                      <th>Burned</th>
+                      <th>Action</th>
+                    </tr>
+                  </thead>
+                  <tbody id="today-workout-body">
+                    <!-- Populated dynamically via API -->
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <!-- Weekly Activity Calories Burned Chart -->
+            <div class="card">
+              <h3 class="card-title">Weekly Activity (Calories Burned)</h3>
+              <div class="chart-wrapper" style="height: 180px;">
+                <canvas id="chart-weekly-workout-cals"></canvas>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =====================================================================
+           VIEW 6: PROGRESS PAGE
+           ===================================================================== -->
+      <section id="view-progress" class="page-container" style="display: none;">
+        <div class="page-header">
+          <div>
+            <h1 class="page-title">Your Progress</h1>
+            <p class="page-subtitle">Track your weight shifts, calorie adherence, and physical changes over time.</p>
+          </div>
+          <div class="filter-pills-row">
+            <button class="filter-pill active" onclick="switchProgressRange('7d', this)">7 Days</button>
+            <button class="filter-pill" onclick="switchProgressRange('30d', this)">30 Days</button>
+            <button class="filter-pill" onclick="switchProgressRange('90d', this)">90 Days</button>
+            <button class="filter-pill" onclick="switchProgressRange('6m', this)">6 Months</button>
+          </div>
+        </div>
+
+        <div class="progress-main-grid">
+          <!-- Weight Trend Main Chart -->
+          <div class="card">
+            <h3 class="card-title">
+              <span>Weight Trend</span>
+              <button class="btn btn-outline btn-sm" onclick="openLogWeightModal()">
+                <i class="fa-solid fa-plus"></i> Log Weight
+              </button>
+            </h3>
+            <div class="chart-wrapper" style="height: 280px;">
+              <canvas id="chart-progress-weight"></canvas>
+            </div>
+          </div>
+
+          <!-- Weight Summary Card -->
+          <div class="card weight-summary-box">
+            <h3 class="card-title">Weight Summary</h3>
+            <div class="summary-metric-row">
+              <span class="metric-title">Starting Weight</span>
+              <span class="metric-value" id="prog-start-wt">-- kg</span>
+            </div>
+            <div class="summary-metric-row">
+              <span class="metric-title">Current Weight</span>
+              <span class="metric-value" id="prog-curr-wt" style="color: var(--primary);">-- kg</span>
+            </div>
+            <div class="summary-metric-row">
+              <span class="metric-title">Goal Weight</span>
+              <span class="metric-value" id="prog-goal-wt">-- kg</span>
+            </div>
+            <div class="summary-metric-row">
+              <span class="metric-title">Net Change</span>
+              <span class="metric-value" style="color: #10B981;" id="prog-change-wt">0.0 kg</span>
+            </div>
+            <div>
+              <div class="progress-header">
+                <span>Goal Progress</span>
+                <strong id="prog-pct-label">0%</strong>
+              </div>
+              <div class="progress-bar-bg" style="height: 10px;">
+                <div class="progress-bar-fill purple" id="prog-pct-bar" style="width: 0%;"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3 Secondary Trend Charts -->
+        <div class="progress-multi-charts">
+          <div class="card">
+            <h4 style="font-size: 0.95rem; font-weight: 700; color: var(--text-main); margin-bottom: 12px;">Calories Trend</h4>
+            <div class="chart-wrapper" style="height: 150px;">
+              <canvas id="chart-trend-calories"></canvas>
+            </div>
+          </div>
+          <div class="card">
+            <h4 style="font-size: 0.95rem; font-weight: 700; color: var(--text-main); margin-bottom: 12px;">Protein Trend</h4>
+            <div class="chart-wrapper" style="height: 150px;">
+              <canvas id="chart-trend-protein"></canvas>
+            </div>
+          </div>
+          <div class="card">
+            <h4 style="font-size: 0.95rem; font-weight: 700; color: var(--text-main); margin-bottom: 12px;">Activity Trend (Steps)</h4>
+            <div class="chart-wrapper" style="height: 150px;">
+              <canvas id="chart-trend-steps"></canvas>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =====================================================================
+           VIEW 7: INSIGHTS & RECOMMENDATIONS PAGE
+           ===================================================================== -->
+      <section id="view-insights" class="page-container" style="display: none;">
+        <div class="page-header">
+          <div>
+            <h1 class="page-title">Analysis & Results</h1>
+            <p class="page-subtitle">Your daily data has been analyzed and here are your results.</p>
+          </div>
+          <div class="date-select-pill" title="Click date to change or use arrows">
+            <button type="button" class="date-nav-btn" onclick="stepDate(-1, event)" title="Previous Day"><i class="fa-solid fa-chevron-left"></i></button>
+            <div class="date-picker-trigger" onclick="document.getElementById('ins-date-input').showPicker ? document.getElementById('ins-date-input').showPicker() : document.getElementById('ins-date-input').focus()">
+              <i class="fa-regular fa-calendar" style="color: var(--primary);"></i>
+              <span id="ins-current-date">Today</span>
+              <i class="fa-solid fa-chevron-down" style="font-size: 0.72rem; color: var(--text-muted); margin-left: 2px;"></i>
+            </div>
+            <button type="button" class="date-nav-btn" onclick="stepDate(1, event)" title="Next Day"><i class="fa-solid fa-chevron-right"></i></button>
+            <input type="date" class="date-picker-input-hidden" id="ins-date-input" onchange="onGlobalDateSelected(this.value)">
+          </div>
+        </div>
+
+        <!-- Top Grid: Goal Achieved + Goal Comparison -->
+        <div class="insights-top-grid">
+          <!-- Left: Achieved Donut + Daily Summary -->
+          <div class="card">
+            <div class="achievement-card-inner">
+              <div class="achieve-donut-wrap">
+                <canvas id="chart-goal-achieved-donut"></canvas>
+                <div class="achieve-donut-center">
+                  <div class="pct" id="ins-goal-pct">0%</div>
+                  <div class="lbl">Goal<br>Achieved</div>
+                </div>
+              </div>
+              <div class="achieve-stats-list">
+                <h4 style="font-size: 1.05rem; font-weight: 800; color: #1E1B4B; margin-bottom: 4px;">Daily Summary</h4>
+                <div class="achieve-stat-line">
+                  <span class="achieve-stat-line-left"><i class="fa-solid fa-fire"></i> Calories</span>
+                  <span class="achieve-stat-line-val" id="ins-stat-cals">0 / 2,200 kcal</span>
+                </div>
+                <div class="achieve-stat-line">
+                  <span class="achieve-stat-line-left"><i class="fa-solid fa-dumbbell"></i> Protein</span>
+                  <span class="achieve-stat-line-val" id="ins-stat-prot">0 / 130 g</span>
+                </div>
+                <div class="achieve-stat-line">
+                  <span class="achieve-stat-line-left"><i class="fa-solid fa-shoe-prints"></i> Activity</span>
+                  <span class="achieve-stat-line-val" id="ins-stat-steps">0 steps</span>
+                </div>
+                <div class="achieve-stat-line">
+                  <span class="achieve-stat-line-left"><i class="fa-solid fa-heart-pulse"></i> Workout</span>
+                  <span class="status-badge-pill" id="ins-stat-workout">In Progress</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Goal Comparison Bars -->
+          <div class="card">
+            <h3 class="card-title">Goal Comparison</h3>
+            <div class="goal-comparison-list">
+              <div class="comparison-item">
+                <span class="comparison-name">Calories</span>
+                <div class="comparison-bar-wrap">
+                  <div class="progress-bar-bg" style="height: 10px;">
+                    <div class="progress-bar-fill purple" id="ins-bar-cals" style="width: 0%;"></div>
+                  </div>
+                </div>
+                <span class="comparison-pct" id="ins-pct-cals">0%</span>
+              </div>
+
+              <div class="comparison-item">
+                <span class="comparison-name">Protein</span>
+                <div class="comparison-bar-wrap">
+                  <div class="progress-bar-bg" style="height: 10px;">
+                    <div class="progress-bar-fill purple" id="ins-bar-prot" style="width: 0%;"></div>
+                  </div>
+                </div>
+                <span class="comparison-pct" id="ins-pct-prot">0%</span>
+              </div>
+
+              <div class="comparison-item">
+                <span class="comparison-name">Carbs</span>
+                <div class="comparison-bar-wrap">
+                  <div class="progress-bar-bg" style="height: 10px;">
+                    <div class="progress-bar-fill purple" id="ins-bar-carb" style="width: 0%;"></div>
+                  </div>
+                </div>
+                <span class="comparison-pct" id="ins-pct-carb">0%</span>
+              </div>
+
+              <div class="comparison-item">
+                <span class="comparison-name">Fat</span>
+                <div class="comparison-bar-wrap">
+                  <div class="progress-bar-bg" style="height: 10px;">
+                    <div class="progress-bar-fill purple" id="ins-bar-fat" style="width: 0%;"></div>
+                  </div>
+                </div>
+                <span class="comparison-pct" id="ins-pct-fat">0%</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Middle Grid: Key Insights, Trends Chart, Personalized Recommendations -->
+        <div class="insights-mid-grid">
+          <!-- Key Insights -->
+          <div class="card">
+            <h3 class="card-title">
+              <span class="card-title-icon"><i class="fa-solid fa-bullseye"></i> Key Insights</span>
+            </h3>
+            <div class="key-insights-list" id="ins-key-list">
+              <!-- Populated dynamically via Pandas/NumPy analytics -->
+            </div>
+          </div>
+
+          <!-- Trends Chart -->
+          <div class="card">
+            <h3 class="card-title">
+              <span class="card-title-icon"><i class="fa-solid fa-chart-line"></i> Trends</span>
+              <div style="font-size: 0.78rem; color: var(--text-muted); font-weight: 600;">
+                <span style="display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #6C5CE7;"></span> Calories &nbsp;
+                <span style="border-bottom: 2px dashed #6C5CE7;">---</span> Goal
+              </div>
+            </h3>
+            <div class="chart-wrapper" style="height: 180px;">
+              <canvas id="chart-ins-trends"></canvas>
+            </div>
+          </div>
+
+          <!-- Personalized Recommendations -->
+          <div class="card">
+            <h3 class="card-title">
+              <span class="card-title-icon"><i class="fa-solid fa-wand-magic-sparkles"></i> Personalized Recommendations</span>
+            </h3>
+            <div class="recommendations-list" id="ins-recs-list">
+              <!-- Populated dynamically -->
+            </div>
+          </div>
+        </div>
+
+        <!-- Overall Result Banner -->
+        <div class="overall-result-banner">
+          <div class="result-banner-left">
+            <div class="trophy-badge"><i class="fa-solid fa-trophy"></i></div>
+            <div class="banner-content">
+              <h4 id="ins-overall-status">Keep progressing toward your goals! 🎉</h4>
+              <p id="ins-overall-message">Log your nutrition and workouts regularly to track your progress.</p>
+            </div>
+          </div>
+          <button class="btn btn-primary btn-pill" onclick="triggerAnalyzeAgain()">
+            <i class="fa-solid fa-rotate"></i> Analyze Again
+          </button>
+        </div>
+      </section>
+
+      <!-- =====================================================================
+           VIEW 8: PROFILE & SETTINGS PAGE
+           ===================================================================== -->
+      <section id="view-profile" class="page-container" style="display: none;">
+        <div class="page-header">
+          <div>
+            <h1 class="page-title">Profile & Settings</h1>
+            <p class="page-subtitle">Manage your personal details, targets, and system configuration.</p>
+          </div>
+          <button class="btn btn-primary" onclick="handleSaveProfileChanges()">
+            <i class="fa-solid fa-floppy-disk"></i> Save Changes
+          </button>
+        </div>
+
+        <div class="settings-grid">
+          <!-- Left: Personal & Goal Forms -->
+          <div>
+            <div class="card" style="margin-bottom: 24px;">
+              <h3 class="card-title">Personal Details</h3>
+              <div class="setup-grid">
+                <div class="form-group">
+                  <label class="form-label">Full Name</label>
+                  <input type="text" id="prof-name" class="form-input">
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Age</label>
+                  <input type="number" id="prof-age" class="form-input" value="20">
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Gender</label>
+                  <select id="prof-gender" class="form-select">
+                    <option value="Male">Male</option>
+                    <option value="Female">Female</option>
+                    <option value="Other">Other</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Height (cm)</label>
+                  <input type="number" id="prof-height" class="form-input" value="175">
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Weight (kg)</label>
+                  <input type="number" step="0.1" id="prof-weight" class="form-input" value="70.0">
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Activity Level</label>
+                  <select id="prof-activity" class="form-select">
+                    <option value="Sedentary">Sedentary</option>
+                    <option value="Lightly Active">Lightly Active</option>
+                    <option value="Moderately Active">Moderately Active</option>
+                    <option value="Very Active">Very Active</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <div class="card">
+              <h3 class="card-title">Goal Settings</h3>
+              <div class="setup-grid">
+                <div class="form-group">
+                  <label class="form-label">Fitness Goal</label>
+                  <select id="prof-goal" class="form-select">
+                    <option value="Lose Weight">Lose Weight</option>
+                    <option value="Maintain Weight">Maintain Weight</option>
+                    <option value="Build Muscle">Build Muscle</option>
+                    <option value="Endurance">Athletic Endurance</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Target Weight (kg)</label>
+                  <input type="number" step="0.1" id="prof-target-weight" class="form-input" value="65.0">
+                </div>
+                <div class="form-group" style="grid-column: span 2;">
+                  <label class="form-label">Workout Frequency</label>
+                  <select id="prof-freq" class="form-select">
+                    <option value="3 days / week">3 days / week</option>
+                    <option value="4 days / week">4 days / week</option>
+                    <option value="5 days / week">5 days / week</option>
+                    <option value="6 days / week">6 days / week</option>
+                  </select>
+                </div>
+                <div class="form-group" style="grid-column: span 2;">
+                  <label class="form-label">Preferred Activities</label>
+                  <div class="checkbox-group-grid">
+                    <label class="checkbox-card"><input type="checkbox" id="prof-act-gym" checked> Gym / Weights</label>
+                    <label class="checkbox-card"><input type="checkbox" id="prof-act-running" checked> Running</label>
+                    <label class="checkbox-card"><input type="checkbox" id="prof-act-swimming"> Swimming</label>
+                    <label class="checkbox-card"><input type="checkbox" id="prof-act-walking" checked> Walking</label>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Account Settings & Reset Features -->
+          <div>
+            <div class="card" style="margin-bottom: 24px;">
+              <h3 class="card-title">Account Settings</h3>
+              <div class="form-group">
+                <label class="form-label">Email Address</label>
+                <input type="email" id="prof-email" class="form-input">
+              </div>
+              <div class="form-group">
+                <label class="form-label">Username</label>
+                <input type="text" id="prof-username" class="form-input" readonly style="background: #F1F3F9;">
+              </div>
+            </div>
+
+            <!-- Data Reset & Clean Slate Controls -->
+            <div class="card" style="margin-bottom: 24px; border: 1px solid #FED7AA; background: #FFFBF7;">
+              <h3 class="card-title" style="color: #9A3412;">
+                <span class="card-title-icon"><i class="fa-solid fa-triangle-exclamation" style="color: #EA580C;"></i> Data Management & Reset</span>
+              </h3>
+              <p style="font-size: 0.86rem; color: #7C2D12; margin-bottom: 14px; line-height: 1.5;">
+                Need to start fresh or restore default demonstration records? Use these options:
+              </p>
+              <div style="display: flex; flex-direction: column; gap: 10px;">
+                <button class="btn btn-outline btn-block" style="border-color: #EA580C; color: #EA580C;" onclick="handleClearMyData()">
+                  <i class="fa-solid fa-eraser"></i> Start Fresh (Clear My Logged Records)
+                </button>
+                <button class="btn btn-outline btn-block" style="border-color: #6C5CE7; color: #6C5CE7;" onclick="handleResetDemo()">
+                  <i class="fa-solid fa-rotate-left"></i> Reset System to Kaya Demo State
+                </button>
+              </div>
+            </div>
+
+            <!-- Academic Card -->
+            <div class="academic-info-card">
+              <span class="academic-badge">CAPSTONE PROJECT</span>
+              <h3>FitSense AI</h3>
+              <p style="font-size: 0.85rem; margin-bottom: 16px; opacity: 0.9;">
+                AI-Powered Fitness & Nutrition Intelligence Platform
+              </p>
+              <div class="academic-details-list">
+                <div><strong>Submitted By:</strong> Kaya Hamir Reddy</div>
+                <div><strong>Roll No:</strong> 33 &nbsp;|&nbsp; <strong>Section:</strong> K25PU</div>
+                <div><strong>Registration No:</strong> 12516680</div>
+                <div><strong>Submitted To:</strong> Kushal Goyal</div>
+                <div><strong>Subject:</strong> Python Projects (CSM 216)</div>
+                <div><strong>University:</strong> Lovely Professional University (LPU)</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW SETTINGS (Aliases to Profile) -->
+      <section id="view-settings" class="page-container" style="display: none;"></section>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       MODALS & DIALOGS
+       ========================================================================= -->
+
+  <!-- Modal 1: Academic Project Presentation Modal -->
+  <div id="modal-academic" class="modal-overlay">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 class="modal-title"><i class="fa-solid fa-graduation-cap" style="color: var(--primary);"></i> FitSense AI Project Info</h3>
+        <button class="btn-close-modal" onclick="closeAcademicModal()"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 14px; font-size: 0.92rem; color: var(--text-body);">
+        <p>
+          <strong>FitSense AI</strong> is an intelligent fitness and nutrition tracking platform built with Python, Flask, SQLite, Pandas, NumPy, and OpenCV.
+        </p>
+        <div style="background: var(--bg-page); padding: 16px; border-radius: 12px; border: 1px solid var(--border-light);">
+          <div><strong>Student:</strong> Kaya Hamir Reddy (Roll No: 33)</div>
+          <div><strong>Section:</strong> K25PU &nbsp;|&nbsp; <strong>Reg No:</strong> 12516680</div>
+          <div><strong>Faculty Guide:</strong> Kushal Goyal</div>
+          <div><strong>Course:</strong> Python Projects (CSM 216)</div>
+          <div><strong>Institution:</strong> Lovely Professional University (LPU) - NAAC A++</div>
+        </div>
+        <div style="margin-top: 6px;">
+          <h4 style="font-size: 0.95rem; font-weight: 700; color: #1E1B4B; margin-bottom: 6px;">Core Modules Implemented:</h4>
+          <ul style="padding-left: 20px; font-size: 0.88rem; display: flex; flex-direction: column; gap: 4px;">
+            <li><strong>Nutrition Intelligence:</strong> Daily macro breakdown & manual entry</li>
+            <li><strong>OpenCV Food Image Analysis:</strong> Computer vision food recognition</li>
+            <li><strong>Fitness & Workout Tracker:</strong> Volume, sets, reps & active calorie burn</li>
+            <li><strong>Pandas/NumPy Engine:</strong> Statistical trend computation & goal alignment</li>
+            <li><strong>AI Recommendations:</strong> Dynamic gap detection & prescriptive advice</li>
+          </ul>
+        </div>
+        <button class="btn btn-primary btn-block" style="margin-top: 10px;" onclick="closeAcademicModal()">Close Window</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 2: Log Weight Modal -->
+  <div id="modal-log-weight" class="modal-overlay">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 class="modal-title"><i class="fa-solid fa-weight-scale" style="color: var(--primary);"></i> Log Weight</h3>
+        <button class="btn-close-modal" onclick="closeLogWeightModal()"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <form onsubmit="handleLogWeightSubmit(event)">
+        <div class="form-group">
+          <label class="form-label">Weight (kg)</label>
+          <input type="number" step="0.1" id="weight-modal-input" class="form-input" placeholder="e.g. 68.0" value="68.0" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Date</label>
+          <input type="date" id="weight-modal-date" class="form-input" required>
+        </div>
+        <button type="submit" class="btn btn-primary btn-block" style="margin-top: 14px;">Record Weight</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal 3: Log Steps Modal -->
+  <div id="modal-log-steps" class="modal-overlay">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 class="modal-title"><i class="fa-solid fa-shoe-prints" style="color: #10B981;"></i> Add Steps Record</h3>
+        <button class="btn-close-modal" onclick="closeLogStepsModal()"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <form onsubmit="handleLogStepsSubmit(event)">
+        <div class="form-group">
+          <label class="form-label">Steps</label>
+          <input type="number" min="0" step="100" id="steps-modal-input" class="form-input" placeholder="e.g. 2500" value="2000" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Update Mode</label>
+          <select id="steps-modal-mode" class="form-select">
+            <option value="add">Add to today's steps</option>
+            <option value="set">Set total steps for date</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Date</label>
+          <input type="date" id="steps-modal-date" class="form-input" required>
+        </div>
+        <button type="submit" class="btn btn-primary btn-block" style="margin-top: 14px;">Save Steps</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div class="toast-container" id="toast-container"></div>
+
+  <!-- Application Logic JS -->
+  <script src="/static/js/app.js?v=6"></script>
+</body>
+</html>
